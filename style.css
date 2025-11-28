@@ -1,0 +1,529 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Fredoka', sans-serif;
+}
+
+html, body {
+    margin: 0;
+    padding: 0;
+    width: 100%;
+    overflow-x: hidden; /* corta o excesso dos lados */
+    background-color: #E0F7FA;
+    min-height: 100%;
+    position: relative;
+    scrollbar-width: none;
+}
+
+body::-webkit-scrollbar {
+    display: none;
+}
+
+body {
+    font-family: 'Fredoka', sans-serif;
+    color: #333;
+    position: relative;
+    padding-bottom: 150px;
+}
+
+/* O TOPO DO SITE */
+header {
+    background-color: white;
+    padding: 10px 40px;      
+    display: flex;
+    flex-direction: row;
+    justify-content: space-between;
+    align-items: center;     
+    box-shadow: 0px 4px 10px rgba(0,0,0,0.05);
+    border-bottom: none;   
+    position: sticky;
+    top: 0;
+    z-index: 1000;
+}
+
+.logo-area {
+    display: flex;
+    flex-direction: row;
+    align-items: center;
+    gap: 15px;
+    cursor: pointer;
+}
+
+h1 {
+    color: #006064; 
+    text-shadow: none;
+    font-size: 1.5rem;
+    margin: 0;
+    font-weight: 700;
+}
+
+.minha-logo {
+    width: 100px;
+    height: auto;
+    margin-bottom: 0px;
+    transition: transform 0.2s;
+}
+
+.minha-logo:hover {
+    transform: scale(1.1); /* Ela cresce um pouquinho quando passa o mouse */
+}
+
+/* O MENU DE NAVEGAÇÃO */
+nav {
+    display: flex;
+    gap: 10px;
+    flex-wrap: wrap;
+    justify-content: center;
+}
+
+nav button {
+    background-color: white;
+    border: 2px solid #487e7e;
+    border-radius: 20px;
+    padding: 8px 15px;
+    font-size: 1rem;
+    font-weight: 600;
+    color: #237777;
+    cursor: pointer;
+    transition: transform 0.2s;
+}
+
+nav button:hover {
+    transform: scale(1.1);
+    background-color: #e3f7fa;
+}
+
+nav button.ativo {
+    background-color: #FFEB3B;
+    color: #3ECCCC;
+    border-color: #3ECCCC;
+}
+
+/* ÁREA PRINCIPAL ONDE TUDO ACONTECE */
+main {
+    max-width: 800px;
+    margin: 20px auto;
+    padding: 20px;
+    background-color: white;
+    border-radius: 20px;
+    min-height: 400px;
+    box-shadow: 0px 4px 10px rgba(0,0,0,0.1);
+}
+
+.pagina {
+    display: none;
+    animation: surgir 0.5s ease;
+    min-height: auto;
+    position: relative;
+    padding-bottom: 100px
+}
+
+/* Classe para mostrar a página ativa */
+.pagina.visivel {
+    display: block;
+}
+
+@keyframes surgir {
+    from { opacity: 0; transform: translateY(20px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+/* PÁGINA INÍCIO */
+#inicio {
+    text-align: center;
+}
+
+.frase-motivacional {
+    font-size: 1.8rem;
+    color: #1A535C;
+    margin: 40px 0 0px;
+    line-height: 1.5;
+}
+
+.btn-grandao {
+    background-color: #3ecccc;
+    color: white;
+    border: none;
+    padding: 15px 30px;
+    font-size: 1.5rem;
+    border-radius: 50px;
+    cursor: pointer;
+    box-shadow: 0px 5px 0px #36a1a1;
+    margin-top: 20px;
+}
+
+.btn-grandao:active {
+    box-shadow: 0px 2px 0px #388E3C;
+    transform: translateY(3px);
+}
+
+/* PÁGINA USUÁRIO / LOGIN */
+.form-login {
+    display: flex;
+    flex-direction: column;
+    gap: 15px;
+    max-width: 300px;
+    margin: 0 auto;
+}
+
+input {
+    padding: 10px;
+    border-radius: 10px;
+    border: 2px solid #ccc;
+    font-size: 1rem;
+}
+
+.perfil-usuario {
+    text-align: center;
+}
+
+.foto-perfil {
+    width: 100px;
+    height: 100px;
+    background-color: #AB47BC;
+    border-radius: 50%;
+    margin: 0 auto 20px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 3rem;
+    color: white;
+    border: 4px solid #8E24AA;
+}
+
+.estrelas-container {
+    font-size: 2rem;
+    color: #FFD700;
+    margin: 10px 0;
+    height: 40px;
+}
+
+.estrela-cinza {
+    color: #ddd;
+}
+
+/* PÁGINA EXPLICAÇÕES */
+.grid-simbolos {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 20px;
+    margin-top: 20px;
+}
+
+.card-simbolo {
+    background-color: #f9f9f9;
+    border: 3px solid #eee;
+    border-radius: 15px;
+    padding: 20px;
+    text-align: center;
+    cursor: pointer;
+    transition: 0.3s;
+}
+
+.card-simbolo:hover {
+    transform: scale(1.05);
+    border-color: #3ECCCC;
+}
+
+.simbolo-grande {
+    font-size: 4rem;
+    font-weight: bold;
+}
+
+.mais { color: #4CAF50; }
+.menos { color: #F44336; }
+.vezes { color: #FF9800; }
+.dividir { color: #2196F3; }
+
+.explicacao-texto {
+    margin-top: 20px;
+    padding: 15px;
+    background-color: #e5f8f8;
+    border-radius: 10px;
+    display: none;
+    border: 2px dashed #38b6b6;
+}
+
+/* PÁGINA ATIVIDADES */
+.container-questao {
+    text-align: center;
+    padding: 20px;
+}
+
+.texto-questao {
+    font-size: 1.4rem;
+    margin-bottom: 30px;
+}
+
+.opcoes-resposta {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 15px;
+}
+
+.btn-opcao {
+    background-color: #E1F5FE;
+    border: 2px solid #81D4FA;
+    padding: 15px;
+    font-size: 1.2rem;
+    border-radius: 15px;
+    cursor: pointer;
+}
+
+.btn-opcao:hover {
+    background-color: #B3E5FC;
+}
+
+.seta-proxima {
+    font-size: 3rem;
+    color: #66BB6A;
+    cursor: pointer;
+    display: none;
+    margin-top: 20px;
+    animation: pular 1s infinite;
+}
+
+@keyframes pular {
+    0%, 100% { transform: translateY(0); }
+    50% { transform: translateY(-10px); }
+}
+
+/* PÁGINA TESTE */
+.jogo-container {
+    text-align: center;
+}
+
+.conta-jogo {
+    font-size: 3rem;
+    font-weight: bold;
+    margin: 30px 0;
+    color: #5C6BC0;
+}
+
+.timer-barra {
+    width: 100%;
+    height: 10px;
+    background-color: #ddd;
+    border-radius: 5px;
+    margin-bottom: 20px;
+    overflow: hidden;
+}
+
+.timer-fill {
+    height: 100%;
+    width: 100%;
+    background-color: #FF5252;
+    transition: width 0.1s linear;
+}
+
+/* PÁGINA PROVA */
+.lista-provas {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+}
+
+.item-prova {
+    background-color: #F3E5F5;
+    padding: 15px;
+    border-radius: 10px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    border: 2px solid #E1BEE7;
+}
+
+.bloqueada {
+    opacity: 0.6;
+    pointer-events: none;
+    filter: grayscale(1);
+}
+
+.btn-fazer-prova {
+    background-color: #AB47BC;
+    color: white;
+    border: none;
+    padding: 8px 15px;
+    border-radius: 10px;
+    cursor: pointer;
+}
+
+/* MENSAGENS DE FEEDBACK */
+.mensagem-flutuante {
+    position: fixed;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    background: white;
+    padding: 30px;
+    border-radius: 20px;
+    box-shadow: 0 0 20px rgba(0,0,0,0.3);
+    text-align: center;
+    border: 4px solid #FFCA28;
+    z-index: 100;
+    display: none;
+}
+
+.overlay {
+    position: fixed;
+    top: 0; left: 0; right: 0; bottom: 0;
+    background: rgba(0,0,0,0.5);
+    z-index: 99;
+    display: none;
+}
+
+/* Responsividade básica para celular */
+@media (max-width: 600px) {
+    nav button {
+        font-size: 0.8rem;
+        padding: 5px 10px;
+    }
+    .grid-simbolos {
+        grid-template-columns: 1fr;
+    }
+    .simbolo-grande {
+        font-size: 3rem;
+    }
+}
+ 
+/* Mudando cor texto login */
+#area-login h2 {
+    color: #1A535C;
+}
+
+/* Mudando cor texto explicacoes */
+#explicacoes h2 {
+    color: #1A535C;
+}
+
+#beneficios {
+    background-color: #fff;
+    padding: 50px 20px;
+}
+
+.grid-container {
+    display: flex;
+    justify-content: center;
+    gap: 20px;
+    flex-wrap: wrap; /* Para funcionar no celular */
+    max-width: 1200px;
+}
+
+.card-beneficio {
+    background: #f9f9f9;
+    padding: 20px;
+    border-radius: 15px;
+    width: 250px;
+    text-align: center;
+    box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+    transition: transform 0.3s;
+    border-bottom: 5px solid var(--primary-color);
+}
+
+.card-beneficio:hover {
+    transform: translateY(-5px); /* Efeito de passar o mouse */
+}
+
+.icone-img {
+    width: 64px;
+    height: auto;   
+    margin-bottom: auto;
+    display: block;
+    margin-left: auto;
+    margin-right: auto;
+}
+
+#menu-teste {
+    display: flex;
+    flex-direction: column;
+    align-items: center;    
+    text-align: center;     
+    padding: 20px;          
+}
+
+#menu-teste h2 {
+    color: #FF7043;
+}
+
+/* Estilo para as imagens dos símbolos */
+.img-simbolo {
+    width: 80px;
+    height: 80px; 
+    object-fit: contain; 
+    margin-bottom: 10px;
+    transition: transform 0.2s;
+}
+
+/* Efeitinho cresce quando passa o mouse no card */
+.card-simbolo:hover .img-simbolo {
+    transform: scale(1.2) rotate(5deg);
+}
+
+.placar-recorde {
+    margin-top: 30px; 
+    padding: 15px;
+    background-color: #FFF8E1; 
+    border: 2px dashed #FFD54F;
+    border-radius: 15px;
+    width: 80%; 
+    color: #FF8F00;
+    font-weight: bold;
+    font-size: 1.1rem;
+}
+
+#intro-atividades {
+    text-align: center; 
+    padding: 40px;
+}
+
+.imagem-questao {
+    width: 100%;         
+    max-width: 800%;     
+    height: auto;        
+    border-radius: 15px;
+    margin-bottom: 25px; 
+    display: block;
+}
+
+/* DECORAÇÃO LATERAL */
+
+.img-fixa {
+    position: fixed !important;
+    bottom: -120px !important;
+    width: 700px;
+    height: auto;
+    z-index: 10;
+    pointer-events: none;
+    top: auto !important;
+    transform: none !important;
+    opacity: 0;
+    animation: aparecerSuave 1s ease forwards;
+    animation-delay: 0.5s;
+}
+
+/* Lado Esquerdo */
+.img-fixa.esquerda {
+    left: -50px !important;
+    right: auto !important;
+}
+
+/* Lado Direito */
+.img-fixa.direita {
+    right: -50px !important;
+    left: auto !important;
+}
+
+/* Animação de aparecer */
+@keyframes aparecerSuave {
+    to {
+        opacity: 1;
+    }
+}
+
+/* Esconde em celulares */
+@media (max-width: 1100px) {
+    .img-fixa {
+        display: none !important;
+    }
+}
